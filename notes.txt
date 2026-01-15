@@ -1,0 +1,540 @@
+7/12
+
+I need to continue relearning how to install sass. 
+
+Be careful. sass/main is the pathway
+
+The first thing I need to do  if figure out the opening and hand assembly
+
+The the first thing is to re remember everything and the folder layouts
+
+LOOK AT PAST PROJECTS   
+
+7/16
+
+started scss, but i forgot somethign importatnt: i need to outline the visuals!
+
+7/17
+
+MAYBE have a seperate part of the layout for hands
+
+buttons vs a,href 
+    href is change url
+        buttons if not 
+
+
+@import sass is  changed!!
+
+09/07
+
+make  sure how to run the code
+
+find way to combine the arrays together
+
+9/8/25
+
+make the blankcard object an array of objects to be appended
+have a way to loop one of the loops inside the other
+
+watch out for the different Is
+
+make the numbers numbers and not strings
+
+should i and j be combined?
+
+9/11
+
+Need ot make a second loop to generate 4 deckbuilder cards with the right values
+
+9/16
+
+
+
+outer
+
+
+
+
+
+
+	inner
+			make empty innerset array
+		for each loop, make an object 
+		set that objects suit to the number in the loop
+		return innerset array
+
+
+
+
+
+
+	take innerset array
+	each of its number values equals i
+	???find way to remove those cards out of the array and add them to the new one??
+
+
+use a spread operator 
+
+
+
+
+
+09/26- 10/3 RETRIEVED FROM SEPERATE PRACTICE FILE
+
+09/26
+
+I need to configure properly generating or altering the objects
+
+9/27 
+
+for the second test i need to
+
+
+have an outline of an object
+run a loop based on the number of cards i want
+    object 
+
+
+add the object to the deck
+i need to return the deck
+
+
+10/1
+
+SyntaxError: Identifier 'Deck' has already been declared
+
+need to figure out meaning
+start with the arguments in tyhe parameters of the functions
+
+
+arguments vs parameters
+    arguements are what is being put into the function
+    parameters are whats in the running of the function itself
+
+const arguement = "test"
+const arguement2 = "azterketa"
+example(argument, argument2)
+
+function example(parameter, parameter2)
+console.log(parameter)
+console.log(parameter2)
+
+10/1
+
+
+it keeps saying deck has been identifired
+
+if i comment out the deck declarion And have it in a peremeter,, the a+b function will work, so thats perogress
+but instead of deck being already declared, the issue us irs undefined.
+    im returning notyhing, but its already around
+
+    if i do deck(o) in the test, the complainty is that i isnt defined
+
+remmember: im not giving answers   TO the test, im checking if anything is done at all♦
+    dont need to have  argumens going to  a test
+
+tested. remember basic syntax like not mixing [] and {} and  let for the for loop
+
+next time, tweakk the test and start making objects instead of items in array
+
+
+10/3 remenmber that for expect's assertions they dont need a parameter
+
+im gonna try replacing blankcard = [] with an object
+
+issue is that I cant do outline.Suite[i]
+OR?
+outline[i].suite
+because its not an array. I need an array of making crds...at least under the current model
+
+what I can do is ahve the orgiinal object re reset to nothing at the end of the loop
+
+doing this allows me to make objects with the correct suite
+
+Next part is to push, and then to go back and work on the original project
+Now, I can look for a way to take these 4 objects and give them (the same) number
+
+
+
+END OF import
+
+right now, I can return an array of objects with a suite, but not a number
+
+I can pass those to another function
+
+one with a for loop that inserts numbers
+
+and pass THAT onto a deck 
+
+
+01:39 
+
+the current output as is happens is   
+
+{
++     "Number": "",
++     "SuitArray": "H",
++     "Suite": "",
++   },
+
+for some reason, the arrays are suitearray instead of suite. but otherwise, there is still the array of objects being worked on well
+
+simple change with CardOutline.Suite = SuitArray[i]
+
+the other issue is that the test is failing though it looks right, i have defined the terst wron in only asking for the suits and not the 
+whole objects with the suits incorporated into them 
+
+the () dont really matter for the test because alll of the variables in them are fixed.
+im just not sure how to test for the suit of th e object unless in a really obtuse way where you define the look of the entire objects set
+
+or is it just a matter of me needing to make better designed tests
+
+
+
+I need to have a loop that will have 0-9
+    each of the cards will have this number
+    how make sure ever object gets the number
+
+trying to make a function to add the numbers to the cards   first maybe i should split it off into two different functions
+
+// Original array
+const items = [12, 24, 36];
+const copy = [];
+
+items.forEach(function (item) {
+    copy.push(item);
+});
+
+console.log(copy);
+
+issue : × Are there multiple cards being made 4ms
+     → i is not defined
+
+[object Object] need to do JSON.stringify
+
+an issue is the number of cards
+I have tried to have 13 X 4 cards
+
+instead, it started 13 X 4 X 4
+
+figure out for..in vs for each
+
+
+
+10/8 i might be doing this wrong, but can the variable declared in the object for for in be...anything at that moment as oppsoed to something already set up?
+maybe for each will help
+
+maybe i can do a forloop with object.keys
+
+10/14
+
+with object. crerate, maybe i could create more objects in a loop
+I can confirm that fourcqardgroup IS an array of four cards, I feared that before. 
+also, FutureDana, remmebr, you are trying to modify many objects, not create new ones. object.create wont help in this case.
+
+10/15
+maybe defineproperty()
+
+i can confidentally so, at least there are 52 cards being made, of 13 cards per suit. the issues are as follows
+    all 13 sets are still dispartely seperated from one another
+    none of them have numbers to their values
+
+first, i need to find the right find of loop
+10/16 
+    for loop
+    for...in loop   
+    for each   
+    i need to read up on the differences.
+
+for...in loops   iterate over properties in objects
+for each runs a function for each array element
+for runs a functions for a specific quantity based on a condition
+concat() to merge the arrays
+
+I got deck to concatenate all of the fourcard groups together. i just need a proper way to assign all of the groups a numerical value
+fourcardgroup 0 isnt the first 4 cards, its all of the blank hearts. because its 13 groups. 
+    so every group needs to have the number applied 4 times
+    
+10/17 I can just have fourcardgroup without any numberical signification as a variable because there is only one during each loop
+
+when i put in 
+  FourCardGroup.Number= "j"
+        I get 
+
+    [
+  { Suit: 'H', Number: '' },
+  { Suit: 'S', Number: '' },
+  { Suit: 'D', Number: '' },
+  { Suit: 'C', Number: '' },
+  Number: 'j'
+]
+
+thats because it is (so far) an array in an object
+
+ FourCardGroup[0].Number= "j" will make all of FourCardGroup[0] or all of the hearts have the value of j
+
+ maybe I need to have a seperate poitn where i need to remove the 4cardgroup out of the array first
+
+ I am worried that fourcardgroup is an array of objects inside an obeject, which is very messy
+    will need to do a bunch of typeofs
+
+
+10/20
+
+i cant have something like 
+console.log(`This is the Suit of FourCardGroup[1] ${FourCardGroup[1].Suit}`)
+in a for loop since at one point theres a [0] iteration
+
+After the first loops,FourcardGroup is like so [{"Suit":"H","Number":""},{"Suit":"S","Number":""}]
+console.log(`This is the Suit of FourCardGroup[1] ${FourCardGroup[1].Suit}`)
+
+console.log(`This is the Suit of FourCardGroup ${FourCardGroup.Suit}`)
+    This is undefined
+
+console.log(`This is the Suit of FourCardGroup[1] ${FourCardGroup[1].Suit}`)
+    This is "S".
+
+to be sure, te formmating is an array of objects
+so to update all of them, i need to take that into account
+
+i used foreach to update each elemnt of the fourcarddeck array
+there is an issue
+
+old values get replaced every loop. so in the end, the deck has nothing but 13s
+    need to figure out how to keep the old values the same
+
+10/21
+
+the foreach is what is resetting the group. it keeps applkying itaself to everything
+i was thinking the foreach needed to be deleted. i did that, and NO numbers showed up. maybe there needs to be a function involved
+adding logs everywhere of fourcardgroup isnt showing some giant monster array
+
+11/7 
+
+The internet was broken for a few wekks. Now I have returned.
+
+So far, I have this run This is fourcardgroup after the concatenation [{"Suit":"H","Number":1},{"Suit":"S","Number":1},{"Suit":"D","Number":1},{"Suit":"C","Number":1}]
+
+so what I need to do next is have the card assignment repeat 13x more times 
+
+I believe currying functions and closures are key
+
+11/15
+
+i dont know how, but I managed to do it. maybe i looked at the wrong console.log
+but what I DO need to do next is to add the jokers
+
+after that, I need to remove all of the smaller arrays
+
+how i could do the jokers   
+    Value: 1
+    Suit:J
+
+11/17
+for some reason , at some point, dekc transforms from an object to a function.
+
+11/19
+its   Deck = Deck.concat
+
+deck concat has the requesit 54 cards, but its an integer instead of a list
+    the issue is that concat should be having multiple arrays together, not just one and mentioning "concat"
+    need to find a way to do that with the deck internally
+
+    but how does the value of 54 come about
+
+    ...i realized the deck is giving all fo the cards the same number. need to go back and correct it to just assign it to the fourcardgroup...groupf of that...loop
+
+have forEach((FourCardGroup) be for each its in the current array FourCardGroup[i], (the current one). not A:: pf tje,
+
+12/15
+
+the fourcard group has the correct number, but with for each, what happens is that EVERY "fourcardgroup" gets updated. 
+The Deck has everything as one array. So what exactly is being updated?
+
+i tried       FourCardGroup.Number = j+1; (removing the for loop)m what happened is the number no longer existed. i need to make sure the object still gets updated
+FourCardGroup[j].Number = j+1; causes only 4 loops tto happen. thats because its based on the quantity in the group itself, not the valeyarray
+    i need the group to be updated based on the value of the array 
+ 
+ 
+ FourCardGroup.forEach((FourCardGroup.Number) => {
+      //FourCardGroup.Number = j+1;
+      
+    })
+
+I firgured i need to do the foreach for each NUMBER , but the group iself, which doesnt have a value. but i cant do a for each for the object property?
+what do I do about this?
+
+12/18
+
+somethign like 
+function iterateObject() {
+    let exampleObj = {
+        book: "House of Leaves",
+        price: "19.99"
+    };
+
+    Object.keys(exampleObj).forEach(key => {
+     
+    
+    if (key === "book") {
+      const value = 5  
+           console.log(`${key}: ${value}`);
+
+    }
+    
+    
+    });
+
+    will target just 11 key specifically. hwo can i do it wihout targeting all fo the keys and subtracting 1?
+    there must be a better way
+
+    12/19
+
+    need to find out a way to have the keys actually get update.d for some reason, it isnt working 
+
+    i know that they key ISNT nubmer for some reason?~
+
+    check out the syntax of the fourcardgroup object
+    
+    12/29
+
+    (key = Number) works
+    (key === Number) doesnt
+
+    one thing i realized is that i shoukdnt be changing the key, but the value to the key!...how do i access it?
+
+    12/30
+
+     let FourCardGroup[].Number works in console.log but not in a declaration. maybe its becausee..
+
+     maybe its the entire way that the loops are structured.
+        no. the loopis so that each 4cardgroup gets assigned the same numbers 
+        theoretically. im loopsthing through the groups 1111 2222 3333 4444
+            every card in the group shouyld ge tthe same j 
+
+    i just need a way to properly modify each obeject in the FCG. 
+    I need to remember the FCG isnt an object, its an array that im mofidying the objects in.
+    I need something like FCG.J
+
+    I need: a way to best reference the objects in FCG
+            a way to properly change their values.
+
+
+was testing the map format. 
+
+const kvArray = [
+  { key: 1, value: 10 },
+  { key: 2, value: 20 },
+  { key: 3, value: 30 },
+];
+//console.log(kvArray[1].key);
+
+const reformattedArray = kvArray.map(({ key, value }) => ({ [key]: value }));
+const secondreformat = kvArray.map(({ key, value }) => ({key: value}))
+console.log(kvArray[1]);
+console.log(reformattedArray[1]); // [{ 1: 10 }, { 2: 20 }, { 3: 30 }]
+//console.log(kvArray[1].key);
+console.log(secondreformat[1])
+// [
+//   { key: 1, value: 10 },
+//   { key: 2, value: 20 },
+//   { key: 3, value: 30 }
+// ]
+
+could be useful
+
+12/31
+
+ { key: 1, value: 10 }
+
+ this could be renamed to 
+     { monkey: 1, value: 10 }
+const reformattedArray = kvArray.map(({ monkey, value }) => ({ [monkey]: value }));
+the "key" I see DOESNT make it a key, its the positioning of it that makes it a key.
+and in the map, its the reference to that name, but it being a key itself.
+the 2 keys are "keys" AND "value"
+both numbbers are the values
+in the map, the inputss of "key" and "value' refer to the properties of the objects, nott the literal names
+
+
+const kvArray = [
+  { hey: 1, listen: 10 },
+  { hey: 2, listen: 20 },
+  { hey: 3, listen: 30 },
+];
+//console.log(kvArray[1].key);
+
+const reformattedArray = kvArray.map(({ hey, value }) => ({ [hey]: 7777 }));
+//const secondreformat = kvArray.map(({ key, value }) => ({key: value}))
+console.log(kvArray[1]);
+///{ hey: 2,listen: 20}
+console.log(Object.keys(kvArray[1]));
+//["hey", "listen"]
+console.log(Object.values(kvArray[1]));
+//[2, 20]
+console.log(reformattedArray); 
+//[{1: 7777}, {2: 7777}, {3: 7777}]
+console.log(Object.keys(reformattedArray[1]));
+//["2"]
+console.log(Object.values(reformattedArray[1]));
+//[7777]
+
+what I should next is try to translate this model to something closer to what im doing now, like filing in blank values 
+
+
+
+const kvArray = [
+  { suit: "Hearts", number: "" },
+  { suit: "Diamonds", number: "" },
+  { suit: "Clubs", number: "" },
+  { suit: "Spades", number: "" },
+];
+//console.log(kvArray[1].key);
+
+const reformattedArray = kvArray.map(({ key, value }) => ({ [hey]: 7777 }));
+//const secondreformat = kvArray.map(({ key, value }) => ({key: value}))
+console.log(kvArray[1]);
+///{ hey: 2,number: 20}
+console.log(Object.keys(kvArray[1]));
+//["hey", "number"]
+console.log(Object.values(kvArray[1]));
+//[2, 20]
+console.log(reformattedArray); 
+//[{1: 7777}, {2: 7777}, {3: 7777}]
+console.log(Object.keys(reformattedArray[1]));
+//["2"]
+console.log(Object.values(reformattedArray[1]));
+//[7777]
+
+1/7/25
+
+I need to update the array with a map 
+         the array will loop the number values
+         the for each will do X for each of the FourCardGroups
+         UpdatedFourCardGRoup will update them 
+    is there a way to make this more efficeint?
+        probably, but ill fiure that out alter 
+
+map (Suit: Number:)
+
+...i just rmembered there SHOULDNT be any numbers for the cards because thats the WHOLE POINT of the current problem.
+
+
+update: using map will update all of the parts fo the array at once. I dont need to go a loop for that. altought there are 16 of them instead of 4
+
+note. on jdfiddle, theres an testobject and testarrayofobject to test how map will interact with the objwcts if looped into greater quantities
+
+01/14/26
+
+remember, arrays are objects too. their keys are the index and value the object
+    you need to specify the indeces for the values of the objects in the arrays
+
+remember method chaining
+    make object lots of methods. all reference each other with "this"
+
+a useful foreach model is something likle this
+
+let numberarray = [1,2,3]
+let newnumberarray = []
+
+numberarray.forEach((ParameterNameofChoice) => newnumberarray.push(ParameterNameofChoice * 6))

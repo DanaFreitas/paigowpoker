@@ -538,3 +538,206 @@ let numberarray = [1,2,3]
 let newnumberarray = []
 
 numberarray.forEach((ParameterNameofChoice) => newnumberarray.push(ParameterNameofChoice * 6))
+
+01/17
+not witht he foreach, it can reference a new variable to input the results in 
+
+review what i need to do: 
+    I have an array of objects WITH suits but not numbers   
+        I need to loop through that set 13 times
+            each set has the array updated with the numbers of that loop
+            then a new array gets updated with that new sets
+
+so something like 
+    for loop <= 13
+        for each fourcardgroup
+            maek the number = I
+            push to new array   
+                ISSUE! how do I "disassemble the array" to put in the new one? 
+                    does it NEED to be destructure + re structure or is there an easier way?
+                let [cardone, cardtwo, cardthree, cardfour = fourcardarray]
+                or just Deck.push(...fourcardgroup)
+
+update: for the for loop, I have managed to successfully managed to loop....something!
+    I think I forget again when it comes to manipulating the Group that it is an array of objects and not just one or the other
+
+    1
+[
+  { Suit: 'H', Number: 1 },
+  { Suit: 'S', Number: null },
+  { Suit: 'D', Number: null },
+  { Suit: 'C', Number: null }
+]
+[
+  { Suit: 'H', Number: 1 },
+  { Suit: 'S', Number: 1 },
+  { Suit: 'D', Number: null },
+  { Suit: 'C', Number: null }
+]
+[
+  { Suit: 'H', Number: 1 },
+  { Suit: 'S', Number: 1 },
+  { Suit: 'D', Number: 1 },
+  { Suit: 'C', Number: null }
+]
+[
+  { Suit: 'H', Number: 1 },
+  { Suit: 'S', Number: 1 },
+  { Suit: 'D', Number: 1 },
+  { Suit: 'C', Number: 1 }
+]
+
+and I realized thats jut the foreach working its magic. the FINAL version IS something like
+This is FourCardGroup [{"Suit":"H","Number":1},{"Suit":"S","Number":1},{"Suit":"D","Number":1},{"Suit":"C","Number":1}]
+
+I think the issue is that I need a way to properly push it 
+when I test deck, what happens is that QUANTITY of fourcardgroups keeps increasing
+    1st 1x, then 2x, then 3x (so 4, 8, 12 etc)
+i think I need a way to reset it after every for loop...loop
+
+01/18
+
+foreach is effecting ALL of the cards. It seems related to me having many "fourcardgroups" active.i need to figure out where the rest are
+    or is it related to the spread syntax
+
+    fourcardgroupitself isnt changing. maybe its the spead syntax
+
+01/19
+
+the issue is that with pushing the fourcard groups, the arrays arent getting re and disasssembled
+    the deck is just being assembled with a multitud of forgcardgroups
+
+    could use de/re construction.
+
+brreak apart the fourcardgroup oncwe updated 
+    let card1,card2,card3,card4 = fourcardgroup
+
+    deck.push = card,card2,card3,card4
+            could 13 sets of them havung the same variable name be an issue???
+            maybe!
+
+        thet CANT be in the foureach, just 4x everything
+
+error havinf these outside for loop dont know why
+    remember use strict
+
+01/2-21
+
+another important note. I checked the length of deck...its 52.
+    every card is individually getting pushed lots of info
+        it turns out the first 4 values have 1-13 in each suite, but after that is a cascade of undefined
+
+the foreach is for each card
+    there is a set of card.numbne4rs coressponding to the 13x4 but...
+
+    i need to push the card, not the fourcardgroup, especially because of the way it compuonds
+        now insterad of deck[x]being whole ararys, its an individual card
+    the next problem is that i need to figure out how to stop ALL of the numbers from ebing updated
+
+when i console.log "Card" i dont see 4 from the fourcardgtroup, i see 52 .
+i need to use omebreaks to test, but maybe the issue us why they are all being updated together
+also, why are they nulll-12 instead of 1-13
+
+01/21-22
+    It seems like part of the problem is the first loops always becoming null, no matter what
+    but i CAN artifically force a stop by making a fake condition to fail in a iche case then set up that later on 
+    with the loops, that might have to do with how the numbers arent properly assigned,
+        after the line Deck.Push(Card), it works fine 
+
+Card.Number effects everything so either
+    find a way to disconnect the cards in the declaration  
+    make the loops conditional/ 
+    make a way to utilize THIs 
+
+deck still have a length fo 52, fourcardgroup still ha a value of 4
+so the NUMBERS ffor all of them is based on j, which keeps changing
+    how do i isolate it so it only affects the cards in a specififc loop
+
+
+01/27
+
+strict mode is now ALWAYS on 
+i tried running the test again. for some reason, I get 
+
+This is the Card {"Suit":"H","Number":null} and its number 5
+This is the POST update Card {"Suit":"H","Number":5} and its number 5
+for the first set 
+
+This is the Card {"Suit":"C","Number":12} and its number 13
+This is the POST update Card {"Suit":"C","Number":13} and its number 13
+ is the last one.
+ so it must be deck.push(Card) that is problematic
+
+  Deck.push(Card[j]) is undefined
+
+  02/15
+
+  I think somehow, having a loop AND the for each just casuses the last lop to override EVERY for each
+
+  what im confident happens
+    first J   
+        each of 13 groups assigned 1
+        all 13 groups pushed as 1
+    second J    
+        each of 13 groups assigned as 2
+        all 13 groups pushed as 2
+
+I need to have a way for EITHER
+    only the first group gets assigned and pushed
+        OR
+    all get assign, first pushed and then next all get reassigned and only second pushed
+        obviously the worse way 
+
+if (fourcardgroup[j] = j) {
+        forcardgroup.number = J 
+        push forcardgroup
+}
+
+if i do this, do I even need to do fourcardgroup?
+    I do. I need it to alter number.card
+        but is there a way to do it wihout affecting all 13 at once?
+
+I need to modify the specific object of the specific element in the array
+
+I tried   FourCardGroup[j].Number = j but now im dealing with an infestation of nulls
+
+02/17-18
+
+  console.log(`This is FourCardGroup ${JSON.stringify(FourCardGroup)}`)
+  console.log(`This is FourCardGroup's first node ${JSON.stringify(FourCardGroup[j])}`)
+  console.log(`This is FourCardGroup first node's number value ${JSON.stringify(FourCardGroup[j].Number)}`)
+  
+
+  FourCardGroup[j].Number = j
+  console.log(`This is FourCardGroup after being updated${JSON.stringify(FourCardGroup)}`)
+  console.log(`This is FourCardGroup's first node after being updateed ${JSON.stringify(FourCardGroup[j])}`)
+  console.log(`This is FourCardGroup first node's number value after being updated ${JSON.stringify(FourCardGroup[j].Number)}`
+
+  led to 
+
+  his is FourCardGroup [{"Suit":"H","Number":null},{"Suit":"S","Number":null},{"Suit":"D","Number":null},{"Suit":"C","Number":null}]
+This is FourCardGroup's first node {"Suit":"S","Number":null}
+This is FourCardGroup first node's number value null
+This is FourCardGroup after being updated[{"Suit":"H","Number":null},{"Suit":"S","Number":1},{"Suit":"D","Number":null},{"Suit":"C","Number":null}]
+This is FourCardGroup's first node after being updateed {"Suit":"S","Number":1}
+This is FourCardGroup first node's number value after being updated 1
+This is deck mid loop [{"Suit":"S","Number":1}]
+
+only the first of the nodes in fourcardgroup is getting altered
+also, the loop stops at 4
+the for loop is affecting the fourcardgroup based on the quantitiy of nodes there, not the quantity of the valuearray
+
+which loops again to needing foreach or something
+
+the problem with foreach is that every one of the fourcardsgroups would get updated simultaneaously
+the problem witrh   FourCardGroup[j].Number = j is only parts of the arrays are being targeted istead of the array itself
+
+what i need is a way to taget change in EVERY part of the fourcardgroup 
+BUT
+in a way that only targets a SINGLE fourcardgroup instead of ALL of them 
+
+idea: i could use map to rename each of the fourcardgroups to something different and push all of those
+    but then wont i have a bunch of random variables laying around in the end?
+
+find a way to move the values without pushing the furcardgroup ITSELF? does that generate 13 of them?
+    maybe have FourcardGroup = "" at the end of the foreach loop

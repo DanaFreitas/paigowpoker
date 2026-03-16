@@ -741,3 +741,51 @@ idea: i could use map to rename each of the fourcardgroups to something differen
 
 find a way to move the values without pushing the furcardgroup ITSELF? does that generate 13 of them?
     maybe have FourcardGroup = "" at the end of the foreach loop
+
+02/24
+
+use
+for (let j = 0; j <= ValueArray.length; j++) {
+  
+   Object.keys(FourCardGroup).forEach(key => {
+  //  console.log(`The number for FourCardGroup Number is ${FourCardGroup[1].Number}`)
+    let UpdatedFourCardGroup = FourCardGroup.map((listen => j))})}
+
+I feel liek im a big circle. maybe I should ask for help?
+
+I also noticed the numbers arent getting updated all at once with each loop, but rather one at a time 
+    ....wait that makes snec. its the foreach looping
+
+03/02
+
+  FourCardGroup[j].Number = j
+  Deck.push(FourCardGroup[j])
+
+  produces nothing because   FourCardGroup[j] references the jth card, not the jth group
+
+
+  for (let j = 1; j <= ValueArray.length; j++) {
+  
+ FourCardGroup.forEach(Card => {
+   Card.Number = j;      
+  Deck.push(FourCardGroup[j])
+   })
+
+i dont need the j forr pushing. this gives 
+ [[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}],[{"Suit":"H","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13}]]
+
+
+so i just need to reset each of the groups
+
+03/04 with map, i can = deck for the arrays
+
+03/04 how make stringify deck look better and have numberofvalues in deck
+
+03/16
+
+Card.Number = j;      
+ Deck.push({...Card, j})
+
+ thank you asking for help
+
+ now just a simple adding of the jokers 

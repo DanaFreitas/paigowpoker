@@ -1,0 +1,69 @@
+let Deck = [];
+
+let BlankCard = {
+  Value: null,
+  Suit: null,
+};
+
+export function GiveCardsSuits() {
+  let FourCardGroup = [];
+  const SuitArray = ["H", "S", "D", "C"];
+
+  for (let i = 0; i < SuitArray.length; i++) {
+    let CardOutline = {
+      Suit: null,
+      Number: null,
+    };
+
+    CardOutline.Suit = SuitArray[i];
+    FourCardGroup.push(CardOutline);
+  }
+
+  let CardOutline = {
+    Suit: "",
+    Number: "",
+  };
+
+  const ValueArray = [
+    "A",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "10",
+    "J",
+    "Q",
+    "K",
+  ];
+
+
+OPTION 1 
+
+for (let j = 1; j <= ValueArray.length; j++) {
+  
+ FourCardGroup.forEach(Card => {
+   Card.Number = j;      
+  Deck.push(FourCardGroup[j])
+   })
+
+
+This is deck after the loop [{"Suit":"S","Number":13},{"Suit":"S","Number":13},{"Suit":"S","Number":13},{"Suit":"S","Number":13},{"Suit":"D","Number":13},{"Suit":"D","Number":13},{"Suit":"D","Number":13},{"Suit":"D","Number":13},{"Suit":"C","Number":13},{"Suit":"C","Number":13},{"Suit":"C","Number":13},{"Suit":"C","Number":13}
+,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null
+,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null]
+
+
+
+OPTION 2
+
+
+  FourCardGroup[j].Number = j
+    Deck.push(FourCardGroup[j]);
+
+
+This is deck after the loop []
+
+i started reading for...of might be better

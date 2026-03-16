@@ -1,13 +1,13 @@
 const JokerArray = ["R", "R"];
 let Deck = [];
 
-let BlankCard = {
-  Value: null,
-  Suit: null,
-};
+//let BlankCard = {
+//  Value: null,
+//  Suit: null,
+//};
 
 export function GiveCardsSuits() {
-  let FourCardGroup = [];
+  let CardTemplate = [];
   const SuitArray = ["H", "S", "D", "C"];
 
   for (let i = 0; i < SuitArray.length; i++) {
@@ -17,14 +17,10 @@ export function GiveCardsSuits() {
     };
 
     CardOutline.Suit = SuitArray[i];
-    FourCardGroup.push(CardOutline);
+    CardTemplate.push(CardOutline);
   }
 
-  let CardOutline = {
-    Suit: "",
-    Number: "",
-  };
-
+console.log(CardTemplate)
   const ValueArray = [
     "A",
     "2",
@@ -40,30 +36,45 @@ export function GiveCardsSuits() {
     "Q",
     "K",
   ];
-
+  // console.log(`This is CardTemplate ${JSON.stringify(CardTemplate)}`)
+//[{"Suit":"H","Number":null},{"Suit":"S","Number":null},{"Suit":"D","Number":null},{"Suit":"C","Number":null}]
   for (let j = 1; j <= ValueArray.length; j++) {
-  //  FourCardGroup.forEach((Card) => {
-   // console.log(`This is the Card ${JSON.stringify(Card)} and its number ${j}`)
-  // Card.Number = j;      
-  console.log(`This is FourCardGroup ${JSON.stringify(FourCardGroup)}`)
-  console.log(`This is FourCardGroup's first node ${JSON.stringify(FourCardGroup[j])}`)
-  console.log(`This is FourCardGroup first node's number value ${JSON.stringify(FourCardGroup[j].Number)}`)
-  
-
-  FourCardGroup[j].Number = j
-  console.log(`This is FourCardGroup after being updated${JSON.stringify(FourCardGroup)}`)
-  console.log(`This is FourCardGroup's first node after being updateed ${JSON.stringify(FourCardGroup[j])}`)
-  console.log(`This is FourCardGroup first node's number value after being updated ${JSON.stringify(FourCardGroup[j].Number)}`)
-   // console.log(`This is the POST update Card ${JSON.stringify(Card)} and its number ${j}`)
-    Deck.push(FourCardGroup[j]);
-    console.log(`This is deck mid loop ${JSON.stringify(Deck)}`)
-       // console.log(`This is the POST update Card ${JSON.stringify(Card)} and its number ${j}`)  });
+  CardTemplate.forEach(Card => {
+Card.Number = j;      
+ Deck.push({...Card, j})
+  //CardTemplate = ""
+})
 
 
-  }
+  // CardTemplate[j].Number = j
+  // Deck.push(CardTemplate[j])
+
+
+ 
+  // ??????  CardTemplate = ""
+//  console.log(`This is the Card ${JSON.stringify(Card)} and its number ${j}`)
+  // console.log(`This is CardTemplate ${JSON.stringify(CardTemplate)}`)
+//   console.log(`This is CardTemplate's first node ${JSON.stringify(CardTemplate[j])}`)
+//   console.log(`This is CardTemplate first node's number value ${JSON.stringify(CardTemplate[j].Number)}`)
+//   console.log(`This is CardTemplate after being updated${JSON.stringify(CardTemplate)}`)
+//   console.log(`This is CardTemplate's first node after being updateed ${JSON.stringify(CardTemplate[j])}`)
+//   console.log(`This is CardTemplate first node's number value after being updated ${JSON.stringify(CardTemplate[j].Number)}`)
+   //console.log(`This is deck mid loop ${JSON.stringify(Deck)}`)
+//   console.log(`This is the POST update Card ${JSON.stringify(Card)} and its number ${j}`)  
+// }); 
+//console.log(`This is deck mid loop ${JSON.stringify(Deck)}`)
+ // },
 
 
 
+//)
+//console.log(`This is deck when still in the middle of the loop ${JSON.stringify(Deck)}`)
+
+}
+
+console.log(`This is deck after the loop ${JSON.stringify(Deck)}`)
+
+//  console.log(`This is the POST update Card ${JSON.stringify(Card)} and its number ${j}`)  
 
   let DeckConcat = Deck.concat;
   for (let k = 0; k < JokerArray.length; k++) {
